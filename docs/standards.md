@@ -67,10 +67,11 @@ lower it.
 ## CI
 
 `.github/workflows/check.yml` runs `make check` on every push and pull
-request. A red check blocks merge. `.github/workflows/security.yml` calls
-the shared gate in `izam-mohammed/.github` (`ecosystem: go`) on every pull
-request and weekly: gitleaks blocks, the rest (osv-scanner, semgrep,
-zizmor) report. Every action is pinned by full commit SHA with the version
+request. A red check blocks merge. `.github/workflows/release.yml` calls
+the shared gate in `izam-mohammed/.github` (`ecosystem: go`) on a `v*` tag,
+before anything is published: gitleaks blocks the release, the rest
+(osv-scanner, semgrep, CodeQL, zizmor) report. `security.yml` runs the same
+gate by hand only. Every action is pinned by full commit SHA with the version
 in a comment, and each workflow has `permissions: {}` at the top with
 grants per job.
 
